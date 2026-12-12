@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/mukta-500-deva.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:M;font-weight:500;src:url(fonts/mukta-500-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:M;font-weight:800;src:url(fonts/mukta-800-deva.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:M;font-weight:800;src:url(fonts/mukta-800-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--bg:#0d1526;--card:#16223a;--line:#2a3a5c;--ink:#f4f1ea;--mute:#9aa7c2;--amber:#ffb547;--green:#3ddc97;--red:#ff5d5d;--blue:#5cb8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:M,sans-serif;color:var(--ink)}
+#stage{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 30%,#1b2b4b 0%,var(--bg) 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+#prog{position:absolute;left:60px;right:60px;top:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.1)}
+#prog i{display:block;height:100%;border-radius:4px;background:var(--amber);width:0}
+#tag{position:absolute;left:60px;top:150px;font-weight:800;font-size:34px;letter-spacing:2px;color:var(--amber)}
+.scene{position:absolute;left:70px;right:70px;top:250px;height:1060px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0}
+.it{opacity:0;will-change:transform,opacity}
+.card{background:var(--card);border:2px solid var(--line);border-radius:36px;padding:40px 48px;width:100%}
+.big{font-weight:800;font-size:96px;line-height:1.1;text-align:center}
+.h{font-weight:800;font-size:68px;line-height:1.15;text-align:center}
+.m{font-weight:500;font-size:46px;line-height:1.3;text-align:center;color:var(--mute)}
+.amber{color:var(--amber)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.pill{display:inline-block;padding:14px 34px;border-radius:60px;font-weight:800;font-size:48px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:50px;font-weight:800;padding:22px 0;border-bottom:2px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-weight:500;color:var(--mute)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%}
+.chip{background:var(--card);border:3px solid var(--line);border-radius:30px;padding:44px 20px;text-align:center;font-weight:800;font-size:56px;line-height:1.15}
+.chip small{display:block;font-weight:500;font-size:34px;color:var(--mute);margin-top:8px}
+.q{display:flex;gap:30px;align-items:flex-start;width:100%;background:var(--card);border-left:10px solid var(--amber);border-radius:24px;padding:30px 36px}
+.q b{font-size:50px;font-weight:800;min-width:300px}
+.q p{font-size:46px;font-weight:500;color:var(--ink);line-height:1.3}
+.stamp{font-weight:800;font-size:110px;border:10px solid currentColor;border-radius:24px;padding:4px 40px;transform:rotate(-8deg)}
+.doc{width:280px;height:350px;background:#f4f1ea;border-radius:20px;position:relative;color:#0d1526;display:flex;align-items:flex-end;justify-content:center;padding:24px;font-weight:800;font-size:36px;text-align:center;line-height:1.15}
+.doc:before{content:"";position:absolute;left:34px;right:34px;top:40px;height:120px;background:repeating-linear-gradient(#c9ccd6 0 10px,transparent 10px 30px)}
+.flow{display:flex;align-items:center;justify-content:space-between;width:100%}
+.node{width:270px;height:270px;border-radius:50%;background:var(--card);border:4px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:44px;text-align:center;line-height:1.1}
+.node em{font-style:normal;font-size:96px;line-height:1}
+.arrow{flex:1;height:10px;background:var(--green);margin:0 20px;position:relative;border-radius:5px;transform-origin:left}
+.arrow:after{content:"";position:absolute;right:-6px;top:-17px;border-left:34px solid var(--green);border-top:22px solid transparent;border-bottom:22px solid transparent}
+#cap{position:absolute;left:60px;right:140px;top:1360px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap div{font-weight:800;font-size:72px;line-height:1.22;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+#cap span{color:var(--ink);opacity:.55}
+#cap span.on{color:var(--amber);opacity:1}
+#cap span.done{opacity:1}
+.strike{position:relative}
+.strike:after{content:"";position:absolute;left:-3%;top:52%;height:12px;background:var(--red);border-radius:6px;width:var(--sw,0%)}
+</style></head><body>
+<div id="stage"><div class="grid"></div>
+<div id="prog"><i></i></div><div id="tag">HEALTH INSURANCE • CASHLESS</div>
+
+<!-- 0: story -->
+<section class="scene" data-from="0" data-to="3">
+  <div class="card it" data-at="0:पाँच" data-fx="up" style="text-align:center">
+    <div class="m">पापा का health insurance</div>
+    <div class="big">₹5,00,000 <span class="amber">cover</span></div>
+  </div>
+  <div class="it" data-at="1:‘Cashless" data-fx="stamp"><div class="stamp green">CASHLESS ✓</div></div>
+  <div class="card it" data-at="2:discharge" data-fx="up" style="border-color:var(--red);text-align:center">
+    <div class="m">Discharge के समय</div>
+    <div class="big it" data-at="2:‘चालीस" data-fx="pop"><span class="red">₹40,000</span> आप दीजिए</div>
+  </div>
+  <div class="h it" data-at="3:पैसे" data-fx="pop">“पैसे किस बात के?” 🤔</div>
+</section>
+
+<!-- 1: difference -->
+<section class="scene" data-from="4" data-to="5">
+  <div class="pill it" data-at="4:फर्क" data-fx="pop" style="background:var(--amber);color:#0d1526">यहीं फर्क समझिए</div>
+  <div class="card it" data-at="5:Cashless" data-fx="up" style="text-align:center">
+    <div class="big"><span class="green">Cashless</span></div>
+    <div class="big amber" style="font-size:130px">≠</div>
+    <div class="big strike it" data-at="5:cover" data-fx="strike">पूरा bill cover</div>
+  </div>
+</section>
+
+<!-- 2: insurer pays approved -->
+<section class="scene" data-from="6" data-to="6">
+  <div class="h it" data-at="6:Insurer" data-fx="up">Policy की शर्तों के हिसाब से</div>
+  <div class="flow">
+    <div class="node it" data-at="6:Insurer" data-fx="pop"><em>🛡️</em>Insurer</div>
+    <div class="arrow it" data-at="6:मंज़ूर" data-fx="grow"></div>
+    <div class="node it" data-at="6:hospital" data-fx="pop"><em>🏥</em>Hospital</div>
+  </div>
+  <div class="pill it" data-at="6:मंज़ूर" data-fx="pop" style="background:rgba(61,220,151,.15);color:var(--green)">सिर्फ मंज़ूर रकम</div>
+</section>
+
+<!-- 3: why you may pay -->
+<section class="scene" data-from="7" data-to="7">
+  <div class="h it" data-at="7:Co-payment," data-fx="up">आपको क्यों देना पड़ सकता है?</div>
+  <div class="chips">
+    <div class="chip it" data-at="7:Co-payment," data-fx="pop">Co-payment<small>% आपके हिस्से</small></div>
+    <div class="chip it" data-at="7:deductible," data-fx="pop">Deductible<small>पहली तय रकम</small></div>
+    <div class="chip it" data-at="7:room-rent" data-fx="pop">Room-rent limit<small>तय room से ऊपर</small></div>
+    <div class="chip it" data-at="7:बाहर" data-fx="pop">Cover से बाहर<small>non-covered खर्च</small></div>
+  </div>
+</section>
+
+<!-- 4: but verify -->
+<section class="scene" data-from="8" data-to="9">
+  <div class="big it" data-at="8:लेकिन" data-fx="pop">🔍</div>
+  <div class="h it" data-at="8:हर" data-fx="up">माँगी गई <span class="amber">हर रकम</span> सही है?</div>
+  <div class="m it" data-at="8:बिना" data-fx="up">बिना हिसाब देखे मत मानिए</div>
+  <div class="card it" data-at="9:“Insurance" data-fx="up" style="text-align:center;border-color:var(--red)">
+    <div class="h strike it" data-at="9:काट" data-fx="strike">“Insurance ने काट दिया”</div>
+    <div class="m it" data-at="9:रुकिए।" data-fx="up" style="margin-top:18px">सुनकर <span class="amber">मत रुकिए</span></div>
+  </div>
+</section>
+
+<!-- 5: ask the desk -->
+<section class="scene" data-from="10" data-to="11">
+  <div class="pill it" data-at="10:desk" data-fx="pop" style="background:var(--blue);color:#0d1526">Insurance desk से माँगिए</div>
+  <div style="display:flex;gap:50px">
+    <div class="doc it" data-at="10:itemised" data-fx="up">Final itemised bill</div>
+    <div class="doc it" data-at="10:breakup" data-fx="up">Final approval breakup</div>
+  </div>
+  <div class="q it" data-at="11:कौन-सा" data-fx="up"><p>कौन-सा charge <b class="green" style="min-width:0">कितना मंज़ूर</b> हुआ?</p></div>
+  <div class="q it" data-at="11:बाकी" data-fx="up" style="border-color:var(--red)"><p>बाकी <b class="red" style="min-width:0">क्यों नहीं</b> हुआ?</p></div>
+</section>
+
+<!-- 6: three amounts -->
+<section class="scene" data-from="12" data-to="13">
+  <div class="h it" data-at="12:तीन" data-fx="up">तीन रकम मिलाइए</div>
+  <div class="card">
+    <div class="row it" data-at="12:कुल" data-fx="left"><span>Hospital का कुल bill</span><span>₹2,40,000</span></div>
+    <div class="row it" data-at="12:मंज़ूर" data-fx="left"><span>Insurer की मंज़ूर रकम</span><span class="green">− ₹2,00,000</span></div>
+    <div class="row it" data-at="12:payable" data-fx="left"><span>आपकी payable रकम</span><span class="amber">₹40,000</span></div>
+    <div class="row it" data-at="13:deposit" data-fx="left"><span>पहले जमा deposit</span><span class="blue">− ₹20,000</span></div>
+    <div class="row it" data-at="13:दिखना" data-fx="left"><span>अब देना बाकी</span><span class="red">₹20,000</span></div>
+  </div>
+  <div class="m it" data-at="12:कुल" data-fx="up" style="font-size:34px">* रकम सिर्फ उदाहरण के लिए</div>
+</section>
+
+<!-- 7: questions -->
+<section class="scene" data-from="14" data-to="16">
+  <div class="h it" data-at="14:Co-payment" data-fx="up">Deduction दिखे, तो पूछिए</div>
+  <div class="q it" data-at="14:Co-payment" data-fx="left"><b>Co-payment</b><p>कितने %? किस eligible amount पर?</p></div>
+  <div class="q it" data-at="15:Room" data-fx="left"><b>Room category</b><p>कौन-सी policy condition लगी?</p></div>
+  <div class="q it" data-at="16:non-payable" data-fx="left"><b>Non-payable</b><p>Item का नाम + वजह <span class="amber">लिखित में</span></p></div>
+</section>
+
+<!-- 8: insurer / TPA -->
+<section class="scene" data-from="17" data-to="17">
+  <div class="big it" data-at="17:जवाब" data-fx="pop">😕 → 📞</div>
+  <div class="h it" data-at="17:insurer" data-fx="up">जवाब समझ न आए?</div>
+  <div class="card it" data-at="17:official" data-fx="up" style="text-align:center">
+    <div class="h"><span class="blue">Insurer / TPA</span></div>
+    <div class="m">के official support से सीधे clarification</div>
+  </div>
+</section>
+
+<!-- 9: planned admission -->
+<section class="scene" data-from="18" data-to="18">
+  <div class="pill it" data-at="18:planned" data-fx="pop" style="background:var(--green);color:#0d1526">Planned admission? पहले पूछिए</div>
+  <div class="q it" data-at="18:room" data-fx="left"><b>🛏️ Room</b><p>मेरी policy में कौन-सा room eligible है?</p></div>
+  <div class="q it" data-at="18:अनुमानित" data-fx="left"><b>💰 खर्च</b><p>अनुमानित कौन-से खर्च मुझे देने पड़ सकते हैं?</p></div>
+</section>
+
+<!-- 10: emergency -->
+<section class="scene" data-from="19" data-to="19">
+  <div class="pill it" data-at="19:Emergency" data-fx="pop" style="background:var(--red);color:#fff">🚨 Emergency</div>
+  <div class="big it" data-at="19:इलाज" data-fx="up">इलाज <span class="green">पहले</span></div>
+  <div class="m it" data-at="19:टालिए;" data-fx="up">सवालों के लिए ज़रूरी इलाज मत टालिए</div>
+  <div class="card it" data-at="19:परिवार" data-fx="up" style="text-align:center"><div class="h">👨‍👩‍👧 परिवार का कोई सदस्य</div><div class="m">paperwork संभाले</div></div>
+</section>
+
+<!-- 11: save three things -->
+<section class="scene" data-from="20" data-to="20">
+  <div class="h it" data-at="20:तीन" data-fx="up">ये 3 चीज़ें <span class="amber">save</span> रखिए</div>
+  <div style="display:flex;gap:30px">
+    <div class="doc it" data-at="20:policy" data-fx="up">Policy की शर्तें</div>
+    <div class="doc it" data-at="20:final" data-fx="up">Final bill</div>
+    <div class="doc it" data-at="20:approval" data-fx="up">Approval breakup</div>
+  </div>
+</section>
+
+<!-- 12: share -->
+<section class="scene" data-from="21" data-to="21">
+  <div class="big it" data-at="21:वीडियो" data-fx="pop">📲</div>
+  <div class="h it" data-at="21:भेजिए" data-fx="up">ये वीडियो उसे भेजिए जो कहता है…</div>
+  <div class="card it" data-at="21:“Insurance" data-fx="up" style="text-align:center"><div class="h">“Insurance है,<br><span class="amber">पैसे की चिंता नहीं</span>”</div></div>
+</section>
+
+<!-- 13: outro -->
+<section class="scene" data-from="22" data-to="22">
+  <div class="h it" data-at="22:Insurance" data-fx="up">Insurance <span class="green">मदद करता है</span></div>
+  <div class="big it" data-at="22:क्या" data-fx="pop">क्या <span class="amber">cover</span> है?</div>
+  <div class="pill it" data-at="22:पहले" data-fx="pop" style="background:var(--amber);color:#0d1526">ये पहले समझिए</div>
+</section>
+
+<div id="cap"><div></div></div>
+</div>
+<script>
+let T=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function wordTime(p,needle){const w=T.words.find(w=>w.p===p&&w.w.includes(needle));if(!w)throw new Error('no word '+p+':'+needle);return w.s}
+function setup(data){
+  T=data;
+  document.querySelectorAll('[data-at]').forEach(el=>{const[p,n]=el.dataset.at.split(/:(.*)/);el._t=wordTime(+p,n)-0.12});
+  document.querySelectorAll('.scene').forEach(s=>{
+    s._a=T.phrases[+s.dataset.from].start-0.35;
+    const nx=T.phrases[+s.dataset.to+1];s._b=nx?nx.start-0.35:T.duration+1});
+  // caption chunks: ≤ ~24 chars, break after punctuation, never across phrases
+  const ch=[];let cur=[];
+  T.words.forEach((w,i)=>{cur.push(w);const nx=T.words[i+1];const len=cur.map(x=>x.w).join(' ').length;
+    if(!nx||nx.p!==w.p||len>=20||/[।?,;—”’]$/.test(w.w)&&len>8){ch.push(cur);cur=[]}});
+  T.chunks=ch;
+}
+function render(t){
+  document.querySelector('#prog i').style.width=(100*clamp(t/T.duration))+'%';
+  document.querySelectorAll('.scene').forEach(s=>{
+    const vin=eo((t-s._a)/0.35),vout=eo((t-s._b)/0.35);const o=vin*(1-vout);
+    s.style.opacity=o;s.style.transform=`translateY(${(1-vin)*40-vout*40}px)`;
+    if(o<=0)return;
+    s.querySelectorAll('.it').forEach(el=>{
+      const k=(t-el._t)/0.45,e=eo(k),b=back(k),fx=el.dataset.fx;
+      if(fx==='strike'){el.style.opacity=1;el.style.setProperty('--sw',(106*eo((t-el._t)/0.5))+'%');return}
+      el.style.opacity=clamp(k*2.2);
+      if(fx==='up')el.style.transform=`translateY(${(1-e)*60}px)`;
+      else if(fx==='left')el.style.transform=`translateX(${(1-e)*-80}px)`;
+      else if(fx==='pop')el.style.transform=`scale(${0.6+0.4*b})`;
+      else if(fx==='stamp')el.style.transform=`scale(${2.2-1.2*eo(k*1.6)})`;
+      else if(fx==='grow'){el.style.transform=`scaleX(${e})`;el.style.opacity=k>0?1:0}
+    });
+  });
+  // caption
+  const cap=document.querySelector('#cap div');
+  let c=T.chunks.find(c=>t>=c[0].s-0.05&&t<c[c.length-1].e+0.25)||null;
+  if(!c){cap.innerHTML='';return}
+  if(cap._c!==c){cap._c=c;cap.innerHTML=c.map(w=>`<span>${w.w}</span>`).join(' ')}
+  [...cap.children].forEach((sp,i)=>{const w=c[i];sp.className=t>=w.s&&t<w.e?'on':(t>=w.e?'done':'')});
+}
+window.setup=setup;window.render=render;
+</script>
+</body></html>
